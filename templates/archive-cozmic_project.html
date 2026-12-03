@@ -4,19 +4,27 @@
 <main class="wp-block-group">
 	<!-- wp:pattern {"slug":"cozmic/header-banner-archive"} /-->
 
-	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 		<!-- wp:paragraph {"align":"center","className":"cz-archive-intro","fontSize":"large","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}}} -->
 		<p class="has-text-align-center cz-archive-intro has-large-font-size" style="margin-bottom:var(--wp--preset--spacing--60)">An introduction to this page.</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:query {"queryId":0,"query":{"perPage":12,"pages":0,"offset":0,"postType":"cozmic_project","order":"asc","orderBy":"title","inherit":true},"align":"wide","layout":{"type":"default"}} -->
 		<div class="wp-block-query alignwide">
-			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|40"}}}} -->
-				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3"} /-->
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
+				<!-- wp:group {"className":"is-style-cozmic-card-filled","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+				<div class="wp-block-group is-style-cozmic-card-filled">
+					<!-- wp:post-featured-image {"aspectRatio":"16/9"} /-->
 
-				<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"large"} /-->
+					<!-- wp:group {"className":"cz-card-body","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","right":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+					<div class="wp-block-group cz-card-body" style="padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">
+						<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"large"} /-->
 
-				<!-- wp:post-excerpt {"excerptLength":24} /-->
+						<!-- wp:post-excerpt {"excerptLength":40} /-->
+					</div>
+					<!-- /wp:group -->
+				</div>
+				<!-- /wp:group -->
 			<!-- /wp:post-template -->
 
 			<!-- wp:query-no-results -->

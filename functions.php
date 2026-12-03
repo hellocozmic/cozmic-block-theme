@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COZMIC_THEME_VERSION', '0.5.0' );
+define( 'COZMIC_THEME_VERSION', '0.6.0' );
 
 /**
  * Theme setup.
@@ -190,6 +190,15 @@ function cozmic_register_block_styles(): void {
 		array(
 			'name'  => 'cozmic-card-featured',
 			'label' => __( 'Card (featured)', 'cozmic-block-theme' ),
+		)
+	);
+
+	// Brand-coloured card with the image on top. The archive templates use it.
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'cozmic-card-filled',
+			'label' => __( 'Card (filled)', 'cozmic-block-theme' ),
 		)
 	);
 
