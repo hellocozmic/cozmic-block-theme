@@ -25,7 +25,7 @@
 
 	<!-- wp:query {"queryId":0,"query":{"perPage":3,"pages":1,"offset":0,"postType":"cozmic_service","order":"asc","orderBy":"menu_order","inherit":false},"className":"cz-post-list","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
 	<div class="wp-block-query cz-post-list" style="margin-top:var(--wp--preset--spacing--60)">
-		<!-- wp:post-template {"layout":{"type":"grid","columnCount":1},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
+		<!-- wp:post-template {"className":"cz-card-grid cz-cols-1","layout":{"type":"grid","columnCount":1},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 			<!-- wp:group {"className":"is-style-cozmic-card-filled","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 			<div class="wp-block-group is-style-cozmic-card-filled">
 				<!-- wp:post-featured-image {"aspectRatio":"16/9"} /-->

@@ -492,6 +492,61 @@ Tags: full-site-editing, block-patterns, block-styles, custom-colors, custom-log
 }
 
 /*
+ * Card grids: narrower than the wide width, and centred.
+ *
+ * The archive templates and cozmic/services-cards put their cards in a Query
+ * loop marked `cz-card-query` and a Post Template marked `cz-card-grid`.
+ *
+ * Width: the wide width (86rem) is wider than a 1366px laptop, which left the
+ * cards running edge to edge while the header, footer and intro sat in the
+ * 52rem column. 72rem keeps three cards roomy without that. The value is a
+ * `settings.custom` token with a fallback, so a child theme can set
+ * `"custom": { "cardGridWidth": "80rem" }` from theme.json alone.
+ *
+ * Centring: core lays a grid out in fixed columns, so one or two entries hug
+ * the left edge. Here the Post Template becomes a wrapping, centred flex row
+ * and each entry takes one column's share. The column count arrives as
+ * `cz-cols-N` from functions.php (cozmic_card_grid_columns), because the
+ * archive "layout" setting can change it. Core's gap still applies to flex.
+ */
+.is-layout-constrained > .wp-block-query.cz-card-query {
+	max-width: min( 100%, var( --wp--custom--card-grid-width, 72rem ) );
+}
+
+.wp-block-post-template.cz-card-grid {
+	--cz-cols: 3;
+	--cz-gap: var( --wp--preset--spacing--40 );
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var( --cz-gap );
+}
+
+.wp-block-post-template.cz-card-grid.cz-cols-1 { --cz-cols: 1; }
+.wp-block-post-template.cz-card-grid.cz-cols-2 { --cz-cols: 2; }
+.wp-block-post-template.cz-card-grid.cz-cols-4 { --cz-cols: 4; }
+
+.wp-block-post-template.cz-card-grid > li {
+	flex: 0 0 calc( ( 100% - ( var( --cz-cols ) - 1 ) * var( --cz-gap ) ) / var( --cz-cols ) );
+	min-width: 0;
+	margin: 0;
+}
+
+/* Three or four across is too tight on a tablet; one across on a phone. */
+@media ( max-width: 900px ) {
+	.wp-block-post-template.cz-card-grid.cz-cols-3,
+	.wp-block-post-template.cz-card-grid.cz-cols-4 {
+		--cz-cols: 2;
+	}
+}
+
+@media ( max-width: 600px ) {
+	.wp-block-post-template.cz-card-grid {
+		--cz-cols: 1 !important;
+	}
+}
+
+/*
  * Archive layout: "List, image beside the text".
  *
  * Set per content type on Cozmic Core's Content Pages screen (body class

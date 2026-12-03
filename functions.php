@@ -574,6 +574,39 @@ function cozmic_archive_layout( array $parsed_block ): array {
 add_filter( 'render_block_data', 'cozmic_archive_layout' );
 
 /**
+ * Tell a card grid how many columns it has.
+ *
+ * Card grids (`cz-card-grid` on a Post Template) are laid out by style.css as
+ * a centred, wrapping row rather than core's CSS grid, so a short last row - or
+ * a single news mention - sits in the middle instead of hugging the left edge.
+ * That CSS needs the column count, which lives in a block attribute and can be
+ * changed per archive by cozmic_archive_layout() above. This runs after it and
+ * swaps the `cz-cols-N` class in the markup for the count actually in force.
+ *
+ * @param array $parsed_block Parsed block, before rendering.
+ * @return array
+ */
+function cozmic_card_grid_columns( array $parsed_block ): array {
+	if ( 'core/post-template' !== ( $parsed_block['blockName'] ?? '' ) ) {
+		return $parsed_block;
+	}
+
+	$class = (string) ( $parsed_block['attrs']['className'] ?? '' );
+	if ( 1 !== preg_match( '/(^|\s)cz-card-grid(\s|$)/', $class ) ) {
+		return $parsed_block;
+	}
+
+	$columns = (int) ( $parsed_block['attrs']['layout']['columnCount'] ?? 3 );
+	$columns = max( 1, min( 4, $columns ) );
+	$class   = trim( (string) preg_replace( '/(^|\s)cz-cols-\d+(?=\s|$)/', ' ', $class ) );
+
+	$parsed_block['attrs']['className'] = $class . ' cz-cols-' . $columns;
+
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'cozmic_card_grid_columns', 20 );
+
+/**
  * Tell the stylesheet which archive layout is in play.
  *
  * A body class rather than one on the block: `core/post-template` renders its
