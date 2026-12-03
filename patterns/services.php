@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Services - three across
+ * Title: Services - plain grid
  * Slug: cozmic/services
  * Categories: cozmic-content, cozmic-section
- * Description: Three services as cards, with a link to the full list.
+ * Description: Three services with the photo, title and description on the page background, and a link to the full list.
  *
  * @package CozmicBlockTheme
  *

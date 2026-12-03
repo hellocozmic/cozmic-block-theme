@@ -7,7 +7,7 @@ Description: The Cozmic parent theme. A block theme (Full Site Editing) providin
 Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 8.2
-Version: 0.6.0
+Version: 0.7.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: cozmic-block-theme
@@ -494,7 +494,9 @@ Tags: full-site-editing, block-patterns, block-styles, custom-colors, custom-log
 /*
  * Archive layout: "List, image beside the text".
  *
- * Set per content type on Cozmic Core's Content Pages screen. PHP sets the
+ * Set per content type on Cozmic Core's Content Pages screen (body class
+ * `cz-archive-list`), or on a single Query loop with the `cz-post-list` class,
+ * which is how the cozmic/services-list pattern gets the same look. PHP sets the
  * column count to one; everything that makes it a list rather than a stack of
  * wide cards is here, for the reason the carousel comment gives: content
  * reaches a site over the REST API in seconds and this stylesheet arrives by
@@ -507,22 +509,22 @@ Tags: full-site-editing, block-patterns, block-styles, custom-colors, custom-log
  * picture would have gone.
  */
 @media ( min-width: 600px ) {
-	.cz-archive-list .wp-block-post-template .is-style-cozmic-card-filled {
+	:is(.cz-archive-list, .cz-post-list) .wp-block-post-template .is-style-cozmic-card-filled {
 		display: grid;
 		grid-template-columns: auto minmax( 0, 1fr );
 		align-items: stretch;
 	}
 
-	.cz-archive-list .wp-block-post-template .is-style-cozmic-card-filled > * {
+	:is(.cz-archive-list, .cz-post-list) .wp-block-post-template .is-style-cozmic-card-filled > * {
 		margin-block: 0;
 	}
 
-	.cz-archive-list .wp-block-post-template .is-style-cozmic-card-filled > .wp-block-post-featured-image {
+	:is(.cz-archive-list, .cz-post-list) .wp-block-post-template .is-style-cozmic-card-filled > .wp-block-post-featured-image {
 		width: 280px;
 		max-width: 35vw;
 	}
 
-	.cz-archive-list .wp-block-post-template .is-style-cozmic-card-filled > .wp-block-post-featured-image img {
+	:is(.cz-archive-list, .cz-post-list) .wp-block-post-template .is-style-cozmic-card-filled > .wp-block-post-featured-image img {
 		height: 100%;
 		min-height: 158px;
 		object-fit: cover;
