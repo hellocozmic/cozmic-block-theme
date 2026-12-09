@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COZMIC_THEME_VERSION', '0.7.0' );
+define( 'COZMIC_THEME_VERSION', '0.8.0' );
 
 /**
  * Theme setup.

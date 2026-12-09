@@ -7,7 +7,7 @@ Description: The Cozmic parent theme. A block theme (Full Site Editing) providin
 Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 8.2
-Version: 0.7.0
+Version: 0.8.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: cozmic-block-theme
@@ -385,40 +385,55 @@ Tags: full-site-editing, block-patterns, block-styles, custom-colors, custom-log
 }
 
 /*
- * The submit button, matched to `elements.button` in theme.json.
+ * The submit button: a filled control the same height as the inputs, filling
+ * the space it is given.
  *
- * Set here as well as through the variables above because Gravity Forms sizes
- * its button from a separate `--gf-ctrl-btn-*` scale, which would otherwise
- * leave it a different height and weight from every other button on the site.
+ * It reads as the last row of the form rather than as a call-to-action button
+ * dropped underneath it, which is why it takes the inputs' height, radius and
+ * type rather than `elements.button`'s. In the footer (the default placement)
+ * it spans the form. Placed inline (Form Settings > Form Button > Inline), it
+ * fills its column and lines up with the top of the inputs beside it rather
+ * than with the bottom of their sub-labels.
+ *
+ * Gravity Forms names the button `.gform_button` in the footer but
+ * `.gform-button` inline, so both are matched. Its width comes from
+ * `--gf-local-width`, which Gravity Forms resets to `auto` from selectors made
+ * heavy with `:not()` chains (0,5,1); `!important` on that one variable is
+ * load-bearing for the same reason as on the palette variables above. The
+ * other declarations only need `body` in front to outrank Gravity Forms' own.
  */
-.gform_wrapper .gform_footer {
+.gform_wrapper .gform_footer,
+.gform_wrapper .gform_page_footer {
 	margin-block-start: var(--wp--preset--spacing--40);
 	padding: 0;
 }
 
-.gform_wrapper .gform_footer .gform_button {
-	width: auto;
-	min-width: 12rem;
-	padding: 0.75rem 1.5rem;
+body .gform_wrapper.gform-theme .gform_fields .gfield--type-submit {
+	align-items: flex-start;
+}
+
+body .gform_wrapper.gform-theme :is(.gform_footer, .gform_page_footer, .gfield--type-submit) :is(.gform_button, .gform-button) {
+	--gf-local-width: 100% !important;
+	min-height: var(--gf-ctrl-size);
+	margin: 0;
+	padding: 0.5rem 1.5rem;
 	border: 0;
-	border-radius: 6px;
+	border-radius: var(--gf-radius);
 	background-color: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--on-primary);
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: var(--wp--preset--font-size--medium);
-	font-weight: 600;
+	font-family: inherit;
+	font-weight: 500;
 	line-height: 1.4;
 	cursor: pointer;
 	transition: background-color 150ms ease;
 }
 
-.gform_wrapper .gform_footer .gform_button:hover,
-.gform_wrapper .gform_footer .gform_button:focus {
+body .gform_wrapper.gform-theme :is(.gform_footer, .gform_page_footer, .gfield--type-submit) :is(.gform_button, .gform-button):is(:hover, :focus) {
 	background-color: var(--wp--preset--color--primary-ink);
 	color: var(--wp--preset--color--base);
 }
 
-.gform_wrapper .gform_footer .gform_button:focus-visible {
+body .gform_wrapper.gform-theme :is(.gform_footer, .gform_page_footer, .gfield--type-submit) :is(.gform_button, .gform-button):focus-visible {
 	outline: 2px solid var(--wp--preset--color--primary-ink);
 	outline-offset: 2px;
 }
